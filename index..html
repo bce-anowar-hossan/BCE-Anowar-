@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhujpur Cyber Expert Clock</title>
+    <style>
+        /* ব্যাকগ্রাউন্ড স্টাইল (My-pic.jpg সহ সাইবার ওভারলে) */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: url('My-pic.jpg') no-repeat center center/cover;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ব্যাকগ্রাউন্ড ডার্ক সাইবার এফেক্ট */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 15, 30, 0.75); 
+            z-index: 1;
+        }
+
+        /* মেইন কন্টেইনার বক্স */
+        .clock-container {
+            position: relative;
+            z-index: 2;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 35px 50px;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15),
+                        inset 0 0 15px rgba(0, 242, 254, 0.1);
+            text-align: center;
+            max-width: 90%;
+            width: 450px;
+        }
+
+        /* ডিজিটাল ঘড়ির সময় */
+        .time-display {
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #00f2fe;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.6),
+                         0 0 30px rgba(0, 242, 254, 0.4);
+            line-height: 1.1;
+            margin-bottom: 5px;
+        }
+
+        /* AM / PM স্টাইল */
+        .ampm-display {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #00f2fe;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* সাইবার টিম নাম */
+        .team-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin: 15px 0 5px 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* ডেভলপার লেবেল (ইংলিশে করা হয়েছে) */
+        .dev-label {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #38bdf8;
+            margin: 5px 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* নতুন ডেভলপার নাম */
+        .dev-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00f2fe;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+            margin-bottom: 25px;
+        }
+
+        /* লাইভ তারিখ */
+        .date-display {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="clock-container">
+        <div id="clock-time" class="time-display">00:00:00</div>
+        <div id="clock-ampm" class="ampm-display">AM</div>
+
+        <div class="team-title">BHUJPUR CYBER EXPERT</div>
+        <div class="dev-label">DEVELOPER</div>
+        <div class="dev-name">bce_Anowar_hossan</div>
+
+        <div id="clock-date" class="date-display">LOADING DATE...</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            let amPm = hours >= 12 ? 'PM' : 'AM';
+
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            document.getElementById('clock-time').textContent = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('clock-ampm').textContent = amPm;
+
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('clock-date').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+</html>
